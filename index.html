@@ -12,11 +12,13 @@ nav a{margin-right:16px}h1{font-size:30px;line-height:1.2;margin:0 0 10px;color:
 h2{font-size:19px;line-height:1.35;margin:30px 0 4px;color:#ffd27a}p{margin:0 0 12px}
 a{color:#7fe3ff}a:focus-visible{outline:3px solid #ffd27a;outline-offset:3px;border-radius:4px}
 .mail{display:inline-block;margin:10px 0 6px;padding:12px 20px;border-radius:12px;background:#ff8a3d;color:#1c0b02;font-weight:700;text-decoration:none}
-footer{margin-top:44px;padding-top:18px;border-top:1px solid #3a2a5c;color:#b9adcf;font-size:15px}</style></head><body><main>
+footer{margin-top:44px;padding-top:18px;border-top:1px solid #3a2a5c;color:#b9adcf;font-size:15px}.alt{margin-top:10px}#copy{margin:8px 8px 0 0;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #7fe3ff;background:none;color:#7fe3ff;font:inherit;cursor:pointer}#copy:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}#done{color:#ffd27a}
+</style></head><body><main>
 <header><img src="icon.png" alt="Kage the pigeon in front of a slice of toast"><div><a class="name" href="index.html">Neon Kage</a><nav><a href="index.html">Support</a><a href="privacy.html">Privacy</a></nav></div></header>
 <h1>Need help with the game?</h1>
 <p>Write to us in English, Spanish or Polish. Tell us which iPhone you have and what happened.</p>
 <a class="mail" href="mailto:info@terranoctis.es?subject=Neon%20Kage">Email info@terranoctis.es</a>
+<p class="alt">Nothing opens? Write to <strong id="addr">info@terranoctis.es</strong> from any email.<br><button id="copy" type="button">Copy address</button> <span id="done" role="status"></span></p>
 <h2>Why did a burnt toast land on my board?</h2>
 <p>Every toast has a burnt side. Three moves after you place it, that side flips onto the opposite corner of the board. Plan for both.</p>
 <h2>How do I collect pigeons?</h2>
@@ -28,4 +30,10 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid #3a2a5c;color:#b9ad
 <h2>I have a new iPhone. Where are my pigeons?</h2>
 <p>They are saved on your phone, not with us. They can move with your iPhone backup, but we cannot restore them.</p>
 <footer>Neon Kage is a Terra Noctis game. Contact: <a href="mailto:info@terranoctis.es">info@terranoctis.es</a></footer>
-</main></body></html>
+</main><script>
+{const say=t=>{document.getElementById('done').textContent=t},addr=document.getElementById('addr');
+/* the old way, for pages without the padlock and older phones */
+const old=()=>{const r=document.createRange();r.selectNodeContents(addr);const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(e){}say(ok?'Copied':'Address selected. Copy it from here.')};
+document.getElementById('copy').addEventListener('click',()=>{if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(addr.textContent).then(()=>say('Copied'),old);else old()})}
+</script>
+</body></html>
